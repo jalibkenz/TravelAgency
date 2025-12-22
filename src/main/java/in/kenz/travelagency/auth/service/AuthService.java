@@ -1,6 +1,7 @@
 package in.kenz.travelagency.auth.service;
 
 import in.kenz.travelagency.auth.dto.RegisterRequest;
+import in.kenz.travelagency.common.exception.DuplicateResourceException;
 import in.kenz.travelagency.user.entity.User;
 import in.kenz.travelagency.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,11 +20,11 @@ public class AuthService {
     public void register(RegisterRequest request) {
 
         if (userRepository.existsByUsername(request.getUsername())) {
-            throw new IllegalArgumentException("Username already exists");
+            throw new DuplicateResourceException("Username already exists");
         }
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException("Email already exists");
+            throw new DuplicateResourceException("Email already exists");
         }
 
         User user = User.builder()
