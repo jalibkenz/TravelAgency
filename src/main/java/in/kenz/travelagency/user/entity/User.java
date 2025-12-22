@@ -1,5 +1,6 @@
 package in.kenz.travelagency.user.entity;
 
+import in.kenz.travelagency.common.entity.Auditable;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
@@ -15,12 +16,17 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class User {
+public class User extends Auditable {
 
     @Id
     @GeneratedValue
     @UuidGenerator
-    @Column(name = "id", columnDefinition = "BINARY(16)", updatable = false, nullable = false)
+    @Column(
+            name = "id",
+            columnDefinition = "BINARY(16)",
+            updatable = false,
+            nullable = false
+    )
     private UUID id;
 
     @NotBlank(message = "Username is required")

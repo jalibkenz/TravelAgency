@@ -1,26 +1,29 @@
 package in.kenz.travelagency.feedback.entity;
 
+import in.kenz.travelagency.common.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import lombok.Data;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.UuidGenerator;
-
-import java.util.UUID;
 
 @Entity
+@Table(name = "feed_back")
 @Getter
 @Setter
 @NoArgsConstructor
-public class FeedBack {
+public class FeedBack extends BaseEntity {
 
-    @Id
-    @GeneratedValue
-    @UuidGenerator
-    @Column(columnDefinition = "uuid", updatable = false, nullable = false)
-    private UUID id;
+    @NotBlank
+    @Column(nullable = false, length = 500)
+    private String message;
+
+    @Min(0)
+    @Max(5)
+    @Column(nullable = false)
+    private int stars;
 }

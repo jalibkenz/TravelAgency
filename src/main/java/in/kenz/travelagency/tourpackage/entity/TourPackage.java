@@ -1,5 +1,6 @@
 package in.kenz.travelagency.tourpackage.entity;
 
+import in.kenz.travelagency.common.entity.BaseEntity;
 import in.kenz.travelagency.location.entity.Location;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -16,11 +17,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class TourPackage {
-
-    @Id
-    @GeneratedValue
-    private UUID id;
+public class TourPackage extends BaseEntity {
 
     @NotBlank
     @Column(nullable = false, length = 100)

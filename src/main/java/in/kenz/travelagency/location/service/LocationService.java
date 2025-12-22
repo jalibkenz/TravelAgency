@@ -12,4 +12,6 @@ public interface LocationService {
     List<LocationDTO> getByType(String type);
 
     List<LocationDTO> getByParent(UUID parentId);
+
+    LocationDTO getById(UUID id);
 }

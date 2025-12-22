@@ -81,4 +81,15 @@ public class LocationServiceImpl implements LocationService {
         );
         return dto;
     }
+
+
+    @Override
+    public LocationDTO getById(UUID id) {
+
+        Location location = locationRepository.findById(id)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Location not found"));
+
+        return toDTO(location);
+    }
 }

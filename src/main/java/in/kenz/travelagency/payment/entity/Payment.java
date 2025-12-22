@@ -1,5 +1,6 @@
 package in.kenz.travelagency.payment.entity;
 
+import in.kenz.travelagency.common.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -17,11 +18,6 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Payment {
+public class Payment extends BaseEntity {
 
-    @Id
-    @GeneratedValue
-    @UuidGenerator
-    @Column(columnDefinition = "uuid", updatable = false, nullable = false)
-    private UUID id;
 }

@@ -21,6 +21,10 @@ public class UserController {
     private final UserService userService;
 
 
+
+
+
+
     @Operation(summary = "getProfile")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "User profile fetched"),
@@ -38,6 +42,11 @@ public class UserController {
                 )
         );
     }
+
+
+
+
+
 
     @Operation(summary = "updateProfile")
     @ApiResponses({

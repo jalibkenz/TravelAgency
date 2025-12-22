@@ -1,6 +1,7 @@
 package in.kenz.travelagency.booking.entity;
 
 import in.kenz.travelagency.booking.enums.BookingStatus;
+import in.kenz.travelagency.common.entity.BaseEntity;
 import in.kenz.travelagency.tourpackage.entity.TourPackage;
 import in.kenz.travelagency.user.entity.User;
 import jakarta.persistence.*;
@@ -16,11 +17,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Booking {
-
-    @Id
-    @GeneratedValue
-    private UUID id;
+public class Booking extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)

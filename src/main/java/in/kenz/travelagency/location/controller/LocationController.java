@@ -31,6 +31,19 @@ public class LocationController {
                 ));
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<CommonResponse<LocationDTO>> getById(
+            @PathVariable UUID id) {
+
+        return ResponseEntity.ok(
+                new CommonResponse<>(
+                        true,
+                        "Location found",
+                        locationService.getById(id)
+                )
+        );
+    }
+
     @GetMapping("/type/{type}")
     public ResponseEntity<CommonResponse<List<LocationDTO>>> getByType(
             @PathVariable String type) {
