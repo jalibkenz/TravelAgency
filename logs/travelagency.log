@@ -2879,3 +2879,7 @@ Caused by: java.sql.SQLSyntaxErrorException: You have an error in your SQL synta
 2025-12-22T11:15:20.619+05:30  WARN 3321 --- [TravelAgency] [main] o.s.s.c.a.web.builders.WebSecurity       : You are asking Spring Security to ignore Deferred [Mvc [pattern='/swagger-ui.html'], Ant [pattern='/swagger-ui.html']]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
 2025-12-22T11:15:20.714+05:30  INFO 3321 --- [TravelAgency] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
 2025-12-22T11:15:20.718+05:30  INFO 3321 --- [TravelAgency] [main] i.k.t.TravelAgencyApplication            : Started TravelAgencyApplication in 1.765 seconds (process running for 1.887)
+2025-12-22T11:27:33.142+05:30  INFO 3321 --- [TravelAgency] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-22T11:27:33.142+05:30  INFO 3321 --- [TravelAgency] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-12-22T11:27:33.144+05:30  INFO 3321 --- [TravelAgency] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2025-12-22T11:27:33.334+05:30  INFO 3321 --- [TravelAgency] [http-nio-8080-exec-3] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 134 ms
