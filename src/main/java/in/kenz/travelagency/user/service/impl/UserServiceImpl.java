@@ -31,6 +31,7 @@ public class UserServiceImpl implements UserService {
                         new ResourceNotFoundException("A User with such username not found"));
 
         UserDTO dto = new UserDTO();
+        dto.setId(user.getId());
         dto.setUsername(user.getUsername());
         dto.setEmail(user.getEmail());
 

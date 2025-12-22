@@ -1,26 +1,45 @@
 package in.kenz.travelagency.booking.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import lombok.Data;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import org.hibernate.annotations.UuidGenerator;
+import in.kenz.travelagency.booking.enums.BookingStatus;
+import in.kenz.travelagency.tourpackage.entity.TourPackage;
+import in.kenz.travelagency.user.entity.User;
+import jakarta.persistence.*;
+import lombok.*;
 
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
+@Table(name = "bookings")
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Booking {
 
     @Id
     @GeneratedValue
-    @UuidGenerator
-    @Column(columnDefinition = "uuid", updatable = false, nullable = false)
     private UUID id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "tour_package_id", nullable = false)
+    private TourPackage tourPackage;
+
+    @Column(nullable = false)
+    private LocalDate travelDate;
+
+    @Column(nullable = false)
+    private int travelers;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private BookingStatus status;
+
+    @Column(nullable = false)
+    private boolean active = true;
 }
