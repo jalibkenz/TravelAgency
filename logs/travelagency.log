@@ -7506,3 +7506,6 @@ Caused by: java.sql.SQLSyntaxErrorException: You have an error in your SQL synta
 2025-12-22T13:42:56.716+05:30  INFO 7644 --- [TravelAgency] [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
 2025-12-22T13:42:56.716+05:30  INFO 7644 --- [TravelAgency] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
 2025-12-22T13:42:56.718+05:30  INFO 7644 --- [TravelAgency] [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-12-22T14:03:26.987+05:30  INFO 7644 --- [TravelAgency] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-12-22T14:03:26.988+05:30  INFO 7644 --- [TravelAgency] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-12-22T14:03:26.991+05:30  INFO 7644 --- [TravelAgency] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
